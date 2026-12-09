@@ -1,6 +1,9 @@
 #FROM raspbian/stretch
 #FROM debian:buster-slim
-FROM debian:bullseye-slim AS builder
+#FROM debian:bullseye-slim AS builder
+FROM debian:trixie-slim as base
+
+FROM base AS builder
 
 RUN <<SETUP
 apt-get update &&
@@ -20,7 +23,7 @@ RUN apt-get install -y libpthread-stubs0-dev
 
 #RUN make
 
-FROM debian:stable-slim
+FROM base
 #FROM kd2qar/hamlib
 ENV DEBIAN_FRONTEND="noninteractive" TZ="America/New_York"
 LABEL maintainer="KD2QAR@gmail.com"
